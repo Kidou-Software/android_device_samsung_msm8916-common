@@ -262,8 +262,8 @@ endif
 # SELinux
 include device/qcom/sepolicy-legacy/sepolicy.mk
 
-#BOARD_SEPOLICY_DIRS += \
-#    $(LOCAL_PATH)/sepolicy
+BOARD_SEPOLICY_DIRS += \
+    device/samsung/msm8916-common/sepolicy
 
 # Shims
 TARGET_LD_SHIM_LIBS := \

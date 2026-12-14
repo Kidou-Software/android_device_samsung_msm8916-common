@@ -229,14 +229,19 @@ case "$target" in
                 # enable thermal core_control now
                 echo 1 > /sys/module/msm_thermal/core_control/enabled
 
-                echo "25000 1152000:100000" > /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay
+                # J5 OC : profil "normal" (1363 MHz max, reactif) ; profil "eco" = init.qcom.rc (sys.fr.eco)
+                echo "25000 1209600:60000 1363200:100000" > /sys/devices/system/cpu/cpufreq/interactive/above_hispeed_delay
                 echo 90 > /sys/devices/system/cpu/cpufreq/interactive/go_hispeed_load
                 echo 20000 > /sys/devices/system/cpu/cpufreq/interactive/timer_rate
+                echo 80000 > /sys/devices/system/cpu/cpufreq/interactive/timer_slack
                 echo 1152000 > /sys/devices/system/cpu/cpufreq/interactive/hispeed_freq
                 echo 0 > /sys/devices/system/cpu/cpufreq/interactive/io_is_busy
-                echo "1 200000:15 400000:25 533330:40 800000:60 998400:70 1094400:80" > /sys/devices/system/cpu/cpufreq/interactive/target_loads
+                echo "1 200000:15 400000:25 533330:40 800000:60 998400:70 1094400:80 1209600:85 1363200:90" > /sys/devices/system/cpu/cpufreq/interactive/target_loads
                 echo 50000 > /sys/devices/system/cpu/cpufreq/interactive/min_sample_time
                 echo 50000 > /sys/devices/system/cpu/cpufreq/interactive/max_freq_hysteresis
+                echo 100 > /sys/module/cpu_boost/parameters/input_boost_ms
+                echo 1094400 > /sys/module/cpu_boost/parameters/input_boost_freq
+                echo 256 > /sys/block/mmcblk0/queue/read_ahead_kb
 
                 # Bring up all cores online
                 echo 1 > /sys/devices/system/cpu/cpu1/online
@@ -560,3 +565,9 @@ case "$target" in
         echo $oem_version > /sys/devices/soc0/image_crm_version
         ;;
 esac
+
+# J5 : si l economiseur de batterie etait deja actif au demarrage, re-appliquer le profil eco
+if [ "$(getprop sys.fr.eco)" = "1" ]; then
+    setprop sys.fr.eco 0
+    setprop sys.fr.eco 1
+fi

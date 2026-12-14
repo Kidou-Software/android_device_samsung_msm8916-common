@@ -1,0 +1,2 @@
+# J5 : proprietes des profils noyau / torche (posees par SystemUI, appliquees par init)
+type fr_prop, property_type;
