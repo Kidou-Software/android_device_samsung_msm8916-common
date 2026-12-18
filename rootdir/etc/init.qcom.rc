@@ -845,7 +845,7 @@ on property:sys.fr.eco=1
     write /sys/devices/system/cpu/cpufreq/interactive/min_sample_time 20000
     write /sys/devices/system/cpu/cpufreq/interactive/max_freq_hysteresis 0
     write /sys/module/cpu_boost/parameters/input_boost_freq 0
-    write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 2
+    write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 5
     write /sys/class/kgsl/kgsl-3d0/devfreq/max_freq 200000000
 
 on property:sys.fr.eco=0
@@ -863,7 +863,7 @@ on property:sys.fr.eco=0
     write /sys/devices/system/cpu/cpufreq/interactive/max_freq_hysteresis 50000
     write /sys/module/cpu_boost/parameters/input_boost_freq 1094400
     write /sys/class/kgsl/kgsl-3d0/max_pwrlevel 0
-    write /sys/class/kgsl/kgsl-3d0/devfreq/max_freq 465000000
+    write /sys/class/kgsl/kgsl-3d0/devfreq/max_freq 620000000
 
 # J5 : tuile lampe instantanee (LED pilotee en direct, sans ouvrir la camera)
 on property:sys.fr.torche=1
