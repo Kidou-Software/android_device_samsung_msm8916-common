@@ -158,7 +158,7 @@ PRODUCT_PACKAGES += \
     libtinyxml \
     libtinyxml2 \
     memtrack.msm8916 \
-    vendor.lineage.livedisplay@1.0-service-legacymm
+    vendor.lineage.livedisplay@2.0-service.samsung-qcom
 
 # DRM
 PRODUCT_PACKAGES += \
@@ -241,7 +241,8 @@ PRODUCT_PACKAGES += \
 # Media configurations
 ifeq ($(filter j7ltespr j7ltechn,$(TARGET_DEVICE)),)
 PRODUCT_COPY_FILES += \
-    $(LOCAL_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
+    $(LOCAL_PATH)/configs/media/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
+    $(LOCAL_PATH)/configs/media/media_codecs_google_video_j5.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_google_video_j5.xml
 else
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/media/media_codecs_8929.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml
